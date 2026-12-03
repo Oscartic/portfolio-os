@@ -1,0 +1,34 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { stats } from '../data/profile';
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<section aria-label={t('stats.label')} class="stats">
+  {
+    stats.map((s) => (
+      <div class="stat">
+        <p class="value">{s.value}</p>
+        <p class="label">{s.label[lang]}</p>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    border-block: 1px solid var(--ink);
+  }
+  .stat { padding: 28px 24px; }
+  .stat + .stat { border-left: 1px solid var(--rule); }
+  .stat:first-child { padding-left: 0; }
+  .value { font: 700 44px/1 var(--font-display); }
+  .label { margin-top: 8px; color: var(--text-2); font-size: 15px; }
+  @media (max-width: 520px) {      /* stacked on phones: horizontal dividers */
+    .stat { padding-inline: 0; }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import { contact, education, experience } from '@/data/profile';
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<section id="experience" class="section wrap">
+  <div class="aside">
+    <h2 class="h2">{t('exp.title')}</h2>
+    <p class="lead">{t('exp.intro')}</p>
+    <a class="link-accent" href={contact.cv[lang]} download>{t('exp.cv')} →</a>
+    <div class="edu">
+      <p class="eyebrow">{t('exp.education')}</p>
+      <ul>
+        {education.map((e) => <li><strong>{e.school}</strong> — {e.program[lang]}, {e.years}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <ol class="timeline">
+    {
+      experience.map((x) => (
+        <li>
+          <p class="dates mono">
+            {x.start[lang]} — {x.end ? x.end[lang] : t('exp.present')}
+          </p>
+          <div>
+            <h3>{x.role[lang]} · {x.company}</h3>
+            <p class="summary">{x.summary[lang]}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .wrap { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .aside { flex: 1 1 260px; min-width: 0; }
+  .lead { margin-top: 16px; color: var(--text-2); }
+  .edu { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 15px; }
+  .edu ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+  .timeline { flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .timeline li { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .dates { flex: 0 0 180px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .timeline div { flex: 1 1 320px; min-width: 0; }
+  h3 { font: 600 20px/1.3 var(--font-display); }
+  .summary { margin-top: 4px; color: var(--text-2); }
+</style>

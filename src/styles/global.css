@@ -9,6 +9,18 @@
   --rule: #d9d6ce;
   --accent: #b33a0a;
   --accent-soft: #fbede6;
+  --accent-ink: #8a2c07;      /* texto en tono acento, legible sobre --bg y --accent-soft */
+
+  /* Superficies */
+  --surface: #ffffff;         /* tarjetas, un punto más claras que --bg */
+  --radius: 16px;
+  --section: clamp(64px, 10vw, 128px); /* separación vertical entre secciones */
+
+  /* Bloques invertidos (tarjeta destacada) */
+  --invert-bg: #111418;
+  --invert-ink: #f6f5f1;
+  --invert-2: #b9bcc1;        /* texto secundario sobre fondo oscuro */
+  --invert-surface: #1d2127;  /* caja de resultado dentro de la tarjeta oscura */
 }
 
 #container {
