@@ -11,7 +11,23 @@ export interface Contact {
   email: string;
   location: L;
   availability: L;
-  links: { label: string; url: string }[];
+  github: string;
+  linkedin: string;
+  /** Ruta al CV en PDF de cada idioma, dentro de /public. */
+  cv: L;
+}
+
+export interface PathStep {
+  /** Etiqueta corta del paso: '01', '02'… o un año. */
+  step: string;
+  /** Fechas y contexto, p. ej. '2019–2021 · Agencia'. */
+  meta: L;
+  /** Rol o hito. */
+  title: L;
+  /** Tecnologías o resumen de una línea. */
+  stack: L;
+  /** true en el paso actual: el Hero lo resalta. */
+  current?: boolean;
 }
 
 export interface Stat {
@@ -21,32 +37,39 @@ export interface Stat {
 
 export interface Project {
   slug: string;
+  /** Línea pequeña sobre el título, p. ej. '2026 · Lead developer'. */
+  meta: L;
   title: L;
-  summary: L;
-  role: L;
-  year: number;
-  stack: string[];
+  /** Una o dos frases: el problema y lo que construiste. */
+  body: L;
   /** Resultado medible del proyecto. */
-  outcome: L;
-  url?: string;
+  result: L;
+  /** Tecnologías en una línea, p. ej. 'Astro · TypeScript · Postgres'. */
+  stack: string;
+  /** Caso de estudio en tu web, una URL por idioma. */
+  caseUrl?: L;
+  demoUrl?: string;
+  sourceUrl?: string;
+  /** Tarjeta con fondo oscuro para destacar un proyecto. */
+  dark?: boolean;
 }
 
 export interface Job {
   company: string;
   role: L;
-  /** Formato AAAA-MM. */
-  start: string;
-  /** Formato AAAA-MM; null si es el trabajo actual. */
-  end: string | null;
+  /** Fecha de inicio ya escrita en cada idioma, p. ej. { en: 'Jan 2024', es: 'ene 2024' }. */
+  start: L;
+  /** Fecha de fin en cada idioma; null si es el trabajo actual (se muestra "Present"/"Actualidad"). */
+  end: L | null;
   summary: L;
   highlights: L<string[]>;
 }
 
 export interface Study {
-  institution: string;
-  degree: L;
-  start: number;
-  end: number;
+  school: string;
+  program: L;
+  /** Años en texto, p. ej. '2016–2020'. */
+  years: string;
 }
 
 export interface Now {
@@ -69,11 +92,39 @@ export const contact: Contact = {
     en: 'Open to new opportunities', // TODO: confirm
     es: 'Abierto a nuevas oportunidades', // TODO: confirm
   },
-  links: [
-    { label: 'GitHub', url: 'https://github.com/[YOUR USER]' }, // TODO
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/[YOUR USER]' }, // TODO
-  ],
+  github: 'https://github.com/[YOUR USER]', // TODO
+  linkedin: 'https://www.linkedin.com/in/[YOUR USER]', // TODO
+  cv: {
+    en: '/cv/[YOUR-CV-EN].pdf', // TODO: pon el PDF en public/cv/
+    es: '/cv/[TU-CV-ES].pdf', // TODO: pon el PDF en public/cv/
+  },
 };
+
+/* ------------------------------------------------------------------ */
+/* Trayectoria (columna derecha del Hero)                              */
+/* ------------------------------------------------------------------ */
+
+export const path: PathStep[] = [
+  {
+    step: '01',
+    meta: { en: '[YEARS] · [CONTEXT]', es: '[AÑOS] · [CONTEXTO]' }, // TODO
+    title: { en: '[FIRST ROLE OR MILESTONE]', es: '[PRIMER ROL O HITO]' }, // TODO
+    stack: { en: '[TECH, TECH]', es: '[TECH, TECH]' }, // TODO
+  },
+  {
+    step: '02',
+    meta: { en: '[YEARS] · [CONTEXT]', es: '[AÑOS] · [CONTEXTO]' }, // TODO
+    title: { en: '[NEXT ROLE OR MILESTONE]', es: '[SIGUIENTE ROL O HITO]' }, // TODO
+    stack: { en: '[TECH, TECH]', es: '[TECH, TECH]' }, // TODO
+  },
+  {
+    step: '03',
+    meta: { en: '[YEAR]–now · [CONTEXT]', es: '[AÑO]–hoy · [CONTEXTO]' }, // TODO
+    title: { en: '[CURRENT ROLE]', es: '[ROL ACTUAL]' }, // TODO
+    stack: { en: '[TECH, TECH]', es: '[TECH, TECH]' }, // TODO
+    current: true,
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Cifras destacadas                                                   */
@@ -101,34 +152,36 @@ export const stats: Stat[] = [
 export const work: Project[] = [
   {
     slug: 'project-one', // TODO
+    meta: { en: '[YEAR] · [YOUR ROLE]', es: '[AÑO] · [TU ROL]' }, // TODO
     title: { en: '[PROJECT NAME]', es: '[NOMBRE DEL PROYECTO]' }, // TODO
-    summary: {
-      en: '[One sentence: the problem and what you built.]', // TODO
-      es: '[Una frase: el problema y lo que construiste.]', // TODO
+    body: {
+      en: '[One or two sentences: the problem and what you built.]', // TODO
+      es: '[Una o dos frases: el problema y lo que construiste.]', // TODO
     },
-    role: { en: '[YOUR ROLE]', es: '[TU ROL]' }, // TODO
-    year: 2026, // TODO
-    stack: ['[TECH]', '[TECH]'], // TODO
-    outcome: {
+    result: {
       en: '[YOUR METRIC], e.g. load time cut by 40%', // TODO
       es: '[TU MÉTRICA], p. ej. tiempo de carga un 40% menor', // TODO
     },
-    url: 'https://[PROJECT URL]', // TODO (u omítelo si no hay enlace)
+    stack: '[TECH] · [TECH] · [TECH]', // TODO
+    caseUrl: { en: '/en/work/project-one/', es: '/es/work/project-one/' }, // TODO (u omítelo si no hay caso de estudio)
+    demoUrl: 'https://[DEMO URL]', // TODO (u omítelo)
+    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', // TODO (u omítelo)
+    dark: true,
   },
   {
     slug: 'project-two', // TODO
+    meta: { en: '[YEAR] · [YOUR ROLE]', es: '[AÑO] · [TU ROL]' }, // TODO
     title: { en: '[PROJECT NAME]', es: '[NOMBRE DEL PROYECTO]' }, // TODO
-    summary: {
-      en: '[One sentence: the problem and what you built.]', // TODO
-      es: '[Una frase: el problema y lo que construiste.]', // TODO
+    body: {
+      en: '[One or two sentences: the problem and what you built.]', // TODO
+      es: '[Una o dos frases: el problema y lo que construiste.]', // TODO
     },
-    role: { en: '[YOUR ROLE]', es: '[TU ROL]' }, // TODO
-    year: 2025, // TODO
-    stack: ['[TECH]', '[TECH]'], // TODO
-    outcome: {
+    result: {
       en: '[YOUR METRIC]', // TODO
       es: '[TU MÉTRICA]', // TODO
     },
+    stack: '[TECH] · [TECH]', // TODO
+    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', // TODO (u omítelo)
   },
 ];
 
@@ -140,7 +193,7 @@ export const experience: Job[] = [
   {
     company: '[COMPANY]', // TODO
     role: { en: '[JOB TITLE]', es: '[PUESTO]' }, // TODO
-    start: '2024-01', // TODO
+    start: { en: '[MON YYYY]', es: '[MES AAAA]' }, // TODO
     end: null, // TODO: null si es el trabajo actual
     summary: {
       en: '[What the team does and what you own.]', // TODO
@@ -154,8 +207,8 @@ export const experience: Job[] = [
   {
     company: '[COMPANY]', // TODO
     role: { en: '[JOB TITLE]', es: '[PUESTO]' }, // TODO
-    start: '2021-06', // TODO
-    end: '2023-12', // TODO
+    start: { en: '[MON YYYY]', es: '[MES AAAA]' }, // TODO
+    end: { en: '[MON YYYY]', es: '[MES AAAA]' }, // TODO
     summary: {
       en: '[What the team does and what you owned.]', // TODO
       es: '[Qué hacía el equipo y de qué te encargabas.]', // TODO
@@ -173,10 +226,9 @@ export const experience: Job[] = [
 
 export const education: Study[] = [
   {
-    institution: '[UNIVERSITY]', // TODO
-    degree: { en: '[DEGREE]', es: '[TITULACIÓN]' }, // TODO
-    start: 2016, // TODO
-    end: 2020, // TODO
+    school: '[UNIVERSITY]', // TODO
+    program: { en: '[DEGREE]', es: '[TITULACIÓN]' }, // TODO
+    years: '[YYYY]–[YYYY]', // TODO
   },
 ];
 
