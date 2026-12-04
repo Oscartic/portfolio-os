@@ -50,10 +50,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 	</head>
 	<body>
 		<a class="skip-link" href="#container">{t('a11y.skipToContent')}</a>
-    <Header lang={lang} alternates={alternates} />
 		<main id="container" tabindex="-1">
+      <Header lang={lang} alternates={alternates} />
       <slot />
+      <Footer lang={lang} />
 		</main>
-    <Footer lang={lang} />
 	</body>
 </html>

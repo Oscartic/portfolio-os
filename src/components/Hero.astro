@@ -13,7 +13,7 @@ const t = useTranslations(lang);
     <p class="intro">{t('hero.intro')}</p>
     <div class="actions">
       <a class="btn btn-primary" href="#work">{t('hero.cta.work')} <span aria-hidden="true">↓</span></a>
-      <a class="btn btn-ghost" href={contact.cv[lang]} download>{t('hero.cta.cv')}</a>
+      <a class="btn btn-secondary" href={contact.cv[lang]} download>{t('hero.cta.cv')}</a>
       <a class="plain" href={contact.github} rel="me">GitHub <span aria-hidden="true">↗</span></a>
       <a class="plain" href={contact.linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
@@ -33,26 +33,99 @@ const t = useTranslations(lang);
 </section>
 
 <style>
-  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: clamp(48px, 8vw, 104px) 0 64px; }
-  .copy { flex: 999 1 560px; min-width: 0; }
-  .accent { color: var(--accent); text-transform: none; font-size: 14px; margin-bottom: 20px; }
-  h1 { font: 700 clamp(40px, 6vw, 72px)/1.02 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
-  .intro { margin-top: 24px; max-width: 58ch; font-size: clamp(17px, 1.6vw, 20px); color: var(--text-2); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 32px; }
-  .plain { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; }
-
-  /* Frontend → Services → Cloud path */
-  .path { flex: 1 1 320px; min-width: 0; list-style: none; margin: 0; padding: 0; font: 14px/1.5 var(--font-mono); }
-  .node { padding: 18px 20px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface); }
-  .node + .node { position: relative; margin-top: 28px; }
-  .node + .node::before {           /* dashed connector between boxes */
-    content: ''; position: absolute; left: 32px; top: -29px; height: 28px;
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+    padding: clamp(48px, 8vw, 104px) 0 64px;
+  }
+  .copy {
+    flex: 999 1 560px;
+    min-width: 0;
+  }
+  .accent {
+    color: var(--accent);
+    text-transform: none;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font: 900 clamp(40px, 6vw, 72px)/1.02 var(--font-display);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .intro {
+    margin-top: 24px;
+    max-width: 58ch;
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--text-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 32px;
+  }
+  .plain {
+    color: var(--text-1);
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 8px;
+  }
+  .plain:hover {
+    color: var(--accent);
+  }
+  .path {
+    flex: 1 1 320px;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: 14px/1.5 var(--font-mono);
+  }
+  .node {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .node + .node {
+    position: relative;
+    margin-top: 28px;
+  }
+  .node + .node::before {
+    content: '';
+    position: absolute;
+    left: 32px;
+    top: -29px;
+    height: 28px;
     border-left: 1.5px dashed var(--ink);
   }
-  .node.current { border-style: dashed; border-color: var(--accent); background: var(--accent-soft); }
-  .node.current::before { border-color: var(--accent); }
-  .meta { font-size: 12px; color: var(--muted); }
-  .current .meta { color: var(--accent-ink); }
-  .title { font: 600 20px/1.3 var(--font-display); }
-  .stack { color: var(--text-2); }
+  .node.current {
+    border-style: dashed;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .node.current::before {
+    border-color: var(--accent);
+  }
+  .meta {
+    font-size: 12px;color: var(--muted);
+    margin: 0;
+  }
+  .current .meta {
+    color: var(--accent-ink);
+  }
+  .title {
+    font: 600 20px/1.3 var(--font-display);
+    margin: 0;
+  }
+  .stack {
+    color: var(--text-2);
+    margin: 0;
+    }
 </style>

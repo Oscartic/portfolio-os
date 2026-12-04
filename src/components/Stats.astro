@@ -19,14 +19,28 @@ const t = useTranslations(lang);
 
 <style>
   .stats {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     border-block: 1px solid var(--ink);
   }
-  .stat { padding: 28px 24px; }
-  .stat + .stat { border-left: 1px solid var(--rule); }
-  .stat:first-child { padding-left: 0; }
-  .value { font: 700 44px/1 var(--font-display); }
-  .label { margin-top: 8px; color: var(--text-2); font-size: 15px; }
+  .stat {
+    padding: 12px 24px;
+  }
+  .stat + .stat { 
+    border-left: 1px solid var(--line);
+  }
+  .stat:first-child {
+    padding-left: 0;
+  }
+  .value {
+    margin-bottom: 8px;
+    font: 700 44px/1 var(--font-display); 
+  }
+  .label {
+    margin-top: 8px;
+    color: var(--text-2);
+    font-size: 15px;
+  }
   @media (max-width: 520px) {      /* stacked on phones: horizontal dividers */
     .stat { padding-inline: 0; }
     .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); }
