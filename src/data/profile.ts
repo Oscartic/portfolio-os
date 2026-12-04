@@ -1,10 +1,9 @@
 import type { Lang } from '../i18n/ui';
 
-/** Valor bilingüe: un campo por idioma. Si falta uno, TypeScript da error. */
 export type L<T = string> = Record<Lang, T>;
 
 /* ------------------------------------------------------------------ */
-/* Tipos                                                               */
+/* Typos                                                               */
 /* ------------------------------------------------------------------ */
 
 export interface Contact {
@@ -13,20 +12,14 @@ export interface Contact {
   availability: L;
   github: string;
   linkedin: string;
-  /** Ruta al CV en PDF de cada idioma, dentro de /public. */
   cv: L;
 }
 
 export interface PathStep {
-  /** Etiqueta corta del paso: '01', '02'… o un año. */
   step: string;
-  /** Fechas y contexto, p. ej. '2019–2021 · Agencia'. */
   meta: L;
-  /** Rol o hito. */
   title: L;
-  /** Tecnologías o resumen de una línea. */
   stack: L;
-  /** true en el paso actual: el Hero lo resalta. */
   current?: boolean;
 }
 
@@ -37,29 +30,21 @@ export interface Stat {
 
 export interface Project {
   slug: string;
-  /** Línea pequeña sobre el título, p. ej. '2026 · Lead developer'. */
   meta: L;
   title: L;
-  /** Una o dos frases: el problema y lo que construiste. */
   body: L;
-  /** Resultado medible del proyecto. */
   result: L;
-  /** Tecnologías en una línea, p. ej. 'Astro · TypeScript · Postgres'. */
   stack: string;
-  /** Caso de estudio en tu web, una URL por idioma. */
   caseUrl?: L;
   demoUrl?: string;
   sourceUrl?: string;
-  /** Tarjeta con fondo oscuro para destacar un proyecto. */
   dark?: boolean;
 }
 
 export interface Job {
   company: string;
   role: L;
-  /** Fecha de inicio ya escrita en cada idioma, p. ej. { en: 'Jan 2024', es: 'ene 2024' }. */
   start: L;
-  /** Fecha de fin en cada idioma; null si es el trabajo actual (se muestra "Present"/"Actualidad"). */
   end: L | null;
   summary: L;
   highlights: L<string[]>;
@@ -68,85 +53,87 @@ export interface Job {
 export interface Study {
   school: string;
   program: L;
-  /** Años en texto, p. ej. '2016–2020'. */
   years: string;
 }
 
 export interface Now {
-  /** Fecha de la última actualización, AAAA-MM-DD. */
   updated: string;
   items: L<string[]>;
 }
 
 /* ------------------------------------------------------------------ */
-/* Contacto                                                            */
+/* Contact                                                           */
 /* ------------------------------------------------------------------ */
 
 export const contact: Contact = {
-  email: '[YOUR EMAIL]', // TODO
+  email: 'Oscartic@gmail.com',
   location: {
-    en: '[YOUR CITY, COUNTRY]', // TODO
-    es: '[TU CIUDAD, PAÍS]', // TODO
+    en: 'Santiago RM, Chile',
+    es: 'Santiago RM, Chile',
   },
   availability: {
-    en: 'Open to new opportunities', // TODO: confirm
-    es: 'Abierto a nuevas oportunidades', // TODO: confirm
+    en: 'Open to new opportunities',
+    es: 'Abierto a nuevas oportunidades',
   },
-  github: 'https://github.com/[YOUR USER]', // TODO
-  linkedin: 'https://www.linkedin.com/in/[YOUR USER]', // TODO
+  github: 'https://github.com/oscartic',
+  linkedin: 'https://www.linkedin.com/in/oscarballesteros',
   cv: {
-    en: '/cv/[YOUR-CV-EN].pdf', // TODO: pon el PDF en public/cv/
-    es: '/cv/[TU-CV-ES].pdf', // TODO: pon el PDF en public/cv/
+    en: '/cv/[YOUR-CV-EN].pdf', //* public/cv/
+    es: '/cv/[TU-CV-ES].pdf', //* public/cv/
   },
 };
 
 /* ------------------------------------------------------------------ */
-/* Trayectoria (columna derecha del Hero)                              */
+/* Path                            */
 /* ------------------------------------------------------------------ */
 
 export const path: PathStep[] = [
   {
     step: '01',
-    meta: { en: '[YEARS] · [CONTEXT]', es: '[AÑOS] · [CONTEXTO]' }, // TODO
-    title: { en: '[FIRST ROLE OR MILESTONE]', es: '[PRIMER ROL O HITO]' }, // TODO
-    stack: { en: '[TECH, TECH]', es: '[TECH, TECH]' }, // TODO
+    meta: { en: '2017 → today', es: '2017 → Hoy' },
+    title: { en: 'FRONT-END DEVELOPER', es: 'DESARROLLADOR FRONT-END' },
+    stack: { en: 'React · TypeScript · Microfrontends', es: 'React · TypeScript · Microfrontends' },
   },
   {
     step: '02',
-    meta: { en: '[YEARS] · [CONTEXT]', es: '[AÑOS] · [CONTEXTO]' }, // TODO
-    title: { en: '[NEXT ROLE OR MILESTONE]', es: '[SIGUIENTE ROL O HITO]' }, // TODO
-    stack: { en: '[TECH, TECH]', es: '[TECH, TECH]' }, // TODO
+    meta: { en: '[YEARS] ·Full stack', es: 'Full stack' },
+    title: { en: 'Api - Services - Monoliths', es: 'Apis - Servicios - Monolitos' },
+    stack: { en: 'Node.js · NestJS · Ruby on Rails', es: 'Node.js · NestJS · Ruby on Rails' },
   },
   {
     step: '03',
-    meta: { en: '[YEAR]–now · [CONTEXT]', es: '[AÑO]–hoy · [CONTEXTO]' }, // TODO
-    title: { en: '[CURRENT ROLE]', es: '[ROL ACTUAL]' }, // TODO
-    stack: { en: '[TECH, TECH]', es: '[TECH, TECH]' }, // TODO
+    meta: { en: 'learning now', es: 'Aprendiendo ahora' },
+    title: { en: 'Cloud & platform', es: 'Cloud & platform' },
+    stack: { en: 'AWS · system design', es: 'AWS · system design' },
     current: true,
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Cifras destacadas                                                   */
+/* Stats                                                             */
 /* ------------------------------------------------------------------ */
 
 export const stats: Stat[] = [
   {
-    value: '[N]+', // TODO
-    label: { en: 'years of experience', es: 'años de experiencia' },
+    value: '5+',
+    label: { en: 'years of experience building software', es: 'años de experiencia construyendo software' },
   },
   {
-    value: '[N]', // TODO
-    label: { en: 'projects shipped', es: 'proyectos lanzados' },
+    value: '130K+',
+    label: { en: 'customer service reps tracked by a module I built at Mercado Libre', es: 'ejecutivos de atención medidos por un módulo que construí en Mercado Libre' },
   },
   {
-    value: '[YOUR METRIC]', // TODO
-    label: { en: '[WHAT IT MEASURES]', es: '[QUÉ MIDE]' }, // TODO
+    value: '4',
+    label: { en: 'countries kept in sync — stock, prices and products for Falabella, Sodimac and Linio', es: 'países sincronizados — stock, precios y productos de Falabella, Sodimac y Linio' }, // TODO
+  },
+   {
+    value: '5',
+    label: { en: 'companies, from startups to the largest e-commerce in LatAm', es: 'empresas, desde startups hasta el mayor e-commerce de Latinoamérica' }, // TODO
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Proyectos                                                           */
+/* Projects                                                           */
 /* ------------------------------------------------------------------ */
 
 export const work: Project[] = [
@@ -186,18 +173,18 @@ export const work: Project[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Experiencia                                                         */
+/* Experience                                                         */
 /* ------------------------------------------------------------------ */
 
 export const experience: Job[] = [
   {
-    company: '[COMPANY]', // TODO
-    role: { en: '[JOB TITLE]', es: '[PUESTO]' }, // TODO
-    start: { en: '[MON YYYY]', es: '[MES AAAA]' }, // TODO
-    end: null, // TODO: null si es el trabajo actual
+    company: 'Mercado Libre',
+    role: { en: 'Software Engineer', es: 'Software Engineer' },
+    start: { en: 'Dec 2022', es: 'Dic 2022' },
+    end: null, // null if is the current job
     summary: {
-      en: '[What the team does and what you own.]', // TODO
-      es: '[Qué hace el equipo y de qué te encargas.]', // TODO
+      en: 'Performance-metrics module for 130K+ reps, AI-assisted CRM features, microfrontend integrations.',
+      es: 'Módulo de métricas para más de 130K ejecutivos, funciones de IA en el CRM, integraciones de microfrontends.',
     },
     highlights: {
       en: ['[Achievement with YOUR METRIC]', '[Achievement]'], // TODO
@@ -205,13 +192,55 @@ export const experience: Job[] = [
     },
   },
   {
-    company: '[COMPANY]', // TODO
-    role: { en: '[JOB TITLE]', es: '[PUESTO]' }, // TODO
-    start: { en: '[MON YYYY]', es: '[MES AAAA]' }, // TODO
-    end: { en: '[MON YYYY]', es: '[MES AAAA]' }, // TODO
+    company: 'Falabella FTC',
+    role: { en: '', es: 'Full Stack Developer' },
+    start: { en: 'Nov 2021', es: 'Nov 2021' },
+    end: { en: 'Nov 2022', es: 'Nov 2022' },
     summary: {
-      en: '[What the team does and what you owned.]', // TODO
-      es: '[Qué hacía el equipo y de qué te encargabas.]', // TODO
+      en: 'Catalog-sync middleware for three brands in four countries; automation of manual processes.',
+      es: 'Middleware de sincronización de catálogo para tres marcas en cuatro países; automatización de procesos manuales.',
+    },
+    highlights: {
+      en: ['[Achievement with YOUR METRIC]'], // TODO
+      es: ['[Logro con TU MÉTRICA]'], // TODO
+    },
+  },
+  {
+    company: 'TacTech (Falabella)',
+    role: { en: 'Full Stack Developer', es: 'Full Stack Developer' },
+    start: { en: 'Jul 2020', es: 'Jul 2020' },
+    end: { en: 'Oct 2021', es: 'Oct 2021' },
+    summary: {
+      en: 'Seller Vendor Link, a React tool with a BFF serving sellers in Chile, Colombia and Peru.',
+      es: 'Seller Vendor Link, herramienta React con BFF para vendedores de Chile, Colombia y Perú.',
+    },
+    highlights: {
+      en: ['[Achievement with YOUR METRIC]'], // TODO
+      es: ['[Logro con TU MÉTRICA]'], // TODO
+    },
+  },
+  {
+    company: 'Abstract',
+    role: { en: 'Full Stack Developer', es: 'Full Stack Developer' },
+    start: { en: 'Sep 2018', es: 'Sep 2018' },
+    end: { en: 'Jun 2020', es: 'Jun 2020' },
+    summary: {
+      en: 'Greenhouse-gas monitoring for salmon-farm pontoons, a vending-machine platform and a site with payments.',
+      es: 'Monitoreo de gases en pontones salmoneros, plataforma de máquinas expendedoras y un sitio con pasarela de pago.',
+    },
+    highlights: {
+      en: ['[Achievement with YOUR METRIC]'], // TODO
+      es: ['[Logro con TU MÉTRICA]'], // TODO
+    },
+  },
+  {
+    company: 'Pronueva',
+    role: { en: 'Full Stack Developer', es: 'Full Stack Developer' },
+    start: { en: 'Jun 2017', es: 'Jun 2017' },
+    end: { en: 'Aug 2018', es: 'Ago 2018' },
+    summary: {
+      en: 'WAKI, a shift-scheduling app for hospitality with a React calendar and industry rules.',
+      es: 'WAKI, aplicación de programación de turnos para la industria hotelera con un calendario React y reglas de la industria.',
     },
     highlights: {
       en: ['[Achievement with YOUR METRIC]'], // TODO
@@ -221,19 +250,24 @@ export const experience: Job[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Formación                                                           */
+/* Study                                                              */
 /* ------------------------------------------------------------------ */
 
 export const education: Study[] = [
   {
-    school: '[UNIVERSITY]', // TODO
-    program: { en: '[DEGREE]', es: '[TITULACIÓN]' }, // TODO
-    years: '[YYYY]–[YYYY]', // TODO
+    school: 'MIT xPro',
+    program: { en: 'Full Stack Development (MERN)', es: 'Full Stack Development (MERN)' },
+    years: '2021–2022',
+  },
+  {
+    school: 'INACAP',
+    program: { en: 'Computer Engineering', es: 'Ingeniería en Informática' },
+    years: '2013–2018',
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Ahora (qué estás haciendo en este momento)                          */
+/* Now (what you are doing right now)                                 */
 /* ------------------------------------------------------------------ */
 
 export const now: Now = {

@@ -29,9 +29,9 @@ export const ui = {
     'lang.switch': 'Language',
 
     // Hero
-    'hero.eyebrow': '[ROLE · CITY]', // TODO
-    'hero.title': '[YOUR HEADLINE]', // TODO
-    'hero.intro': '[Two sentences: what you do and for whom.]', // TODO
+    'hero.eyebrow': 'Santiago, Chile · UTC−3 · full overlap with US hours',
+    'hero.title': "I build fast, reliable frontends — and I'm learning the cloud they run on.",
+    'hero.intro': 'Senior Frontend Engineer moving into cloud & platform engineering. 8+ years shipping products used across Latin America, most recently at Mercado Libre and Falabella.', 
     'hero.cta.work': 'See my work',
     'hero.cta.cv': 'Download CV',
     'path.label': 'Career path',
@@ -46,7 +46,7 @@ export const ui = {
 
     // Experience
     'exp.title': 'Experience',
-    'exp.intro': '[One sentence summing up your career.]', // TODO
+    'exp.intro': 'Five years across e-commerce, customer service and industrial software.', // TODO
     'exp.cv': 'Download full CV',
     'exp.education': 'Education',
     'exp.present': 'Present',
@@ -87,9 +87,9 @@ export const ui = {
     'lang.switch': 'Idioma',
 
     // Hero
-    'hero.eyebrow': '[ROL · CIUDAD]', // TODO
-    'hero.title': '[TU TITULAR]', // TODO
-    'hero.intro': '[Dos frases: qué haces y para quién.]', // TODO
+    'hero.eyebrow': 'Santiago, Chile · UTC−3 · horario compatible con EE. UU.',
+    'hero.title': 'Construyo frontends rápidos y confiables — y estoy aprendiendo la nube donde corren.',
+    'hero.intro': 'Senior Frontend Engineer en transición hacia cloud y plataforma. Más de 8 años construyendo productos usados en toda Latinoamérica, más recientemente en Mercado Libre y Falabella.',
     'hero.cta.work': 'Ver mi trabajo',
     'hero.cta.cv': 'Descargar CV',
     'path.label': 'Trayectoria',
@@ -104,7 +104,7 @@ export const ui = {
 
     // Experience
     'exp.title': 'Experiencia',
-    'exp.intro': '[Una frase que resuma tu trayectoria.]', // TODO
+    'exp.intro': 'Cinco años en e-commerce, atención al cliente y productos software.', // TODO
     'exp.cv': 'Descargar CV completo',
     'exp.education': 'Formación',
     'exp.present': 'Actualidad',
