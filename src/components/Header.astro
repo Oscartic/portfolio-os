@@ -1,0 +1,122 @@
+---
+// import ThemeToggle from './ThemeToggle';   ← uncomment in step 7
+import { languages, type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const langs = Object.keys(languages) as Lang[];
+const home = `/${lang}/`;
+const links = [
+  { href: `${home}#work`, label: t('nav.work') },
+  { href: `${home}#experience`, label: t('nav.experience') },
+  { href: `${home}#now`, label: t('nav.now') },
+  { href: `${home}#contact`, label: t('nav.contact') },
+];
+---
+
+<header class="site-header">
+  <a href={home} class="brand">
+    <span class="mark" aria-hidden="true">OB</span>
+    <span class="name">Oscar Ballesteros</span>
+  </a>
+  <nav aria-label={t('nav.main')} class="nav">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <div class="lang" role="group" aria-label={t('lang.switch')}>
+      {
+        langs.map((l) => (
+          <a href={alternates[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+            {l.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+    {/* <ThemeToggle client:idle label={t('theme.toggle')} />  ← step 7 */}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand { 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .dot {
+    color: var(--ink);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font: 600 16px/1 var(--font-display);
+  }
+  .name {
+    color: var(--ink);
+    font: 600 22px/1 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    font-size: 15px;
+  }
+  .nav > a {
+    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nav > a:hover {
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .lang {
+    display: inline-flex;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+    font: 500 13px/1 var(--font-mono);
+  }
+  .lang a {
+    padding: 9px 12px; text-decoration: none;
+    color: var(--ink);
+     transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  }
+  .lang a:hover {
+    color: var(--bg);
+    background-color: var(--accent);
+  }
+  .lang a[aria-current='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+</style>

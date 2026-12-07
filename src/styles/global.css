@@ -4,18 +4,43 @@
 :root {
   --bg: #f6f5f1;
   --ink: #111418;
+  --line: #9e9e9e;
   --text-2: #3f444b;
   --muted: #5a5f66;
   --rule: #d9d6ce;
-  --accent: #b33a0a;
+  /* --accent: #b33a0a; */
+    --accent: #ff6427;
   --accent-soft: #fbede6;
+  --accent-ink: #8a2c07;      /* texto en tono acento, legible sobre --bg y --accent-soft */
+
+  /* Superficies */
+  --surface: #ffffff;         /* tarjetas, un punto más claras que --bg */
+  --radius: 16px;
+  --section: clamp(64px, 10vw, 128px); /* separación vertical entre secciones */
+
+  /* Bloques invertidos (tarjeta destacada) */
+  --invert-bg: #111418;
+  --invert-ink: #f6f5f1;
+  --invert-2: #b9bcc1;        /* texto secundario sobre fondo oscuro */
+  --invert-surface: #1d2127;  /* caja de resultado dentro de la tarjeta oscura */
 }
 
-#container {
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
   background: var(--bg);
+  line-height: 1.5;
+  margin: 0;
+}
+#container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
-.eyebrown {}
+.eyebrow {
+  font-family: var(--font-mono);
+}
 
 .h1,h2,h3,h4,h5,h6 {
   font-family: var(--font-display);
@@ -23,9 +48,58 @@
   margin: 0;
 }
 
-.btn {}
+.btn {
+  border: 1px solid var(--ink);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-block; 
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
 
-.btn-primary {}
+.btn:hover {
+  text-decoration: none;
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(17 20 24 / 0.12);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  text-decoration: none;
+  color: var(--bg);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
 
 .section {
   padding: 2rem 0;

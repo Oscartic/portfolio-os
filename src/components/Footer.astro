@@ -1,0 +1,19 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<footer class="mono">
+  <p>© {new Date().getFullYear()} Oscar Ballesteros · Santiago, Chile</p>
+  <p>{t('footer.built')} · <a href={`/${lang}/rss.xml`}>RSS</a></p>
+</footer>
+
+<style>
+  footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    margin-top: 72px; padding: 24px 0 40px; border-top: 1px solid var(--rule);
+    font-size: 13px; color: var(--muted);
+  }
+</style>

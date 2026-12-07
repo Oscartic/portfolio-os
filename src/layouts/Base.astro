@@ -1,11 +1,17 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { languages, type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
 
 interface Props {
 	title: string;
 	description?: string;
-	lang?: string;
+	lang?: Lang;
+	/** URL de esta misma página en cada idioma. Por defecto, la ruta actual con el prefijo de idioma cambiado. */
+	alternates?: Record<Lang, string>;
 }
 
 const {
@@ -13,6 +19,15 @@ const {
 	description = 'Portfolio de Oscar Ballesteros',
 	lang = 'en',
 } = Astro.props;
+
+const t = useTranslations(lang);
+
+const pathWithoutLang = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), '');
+const alternates =
+	Astro.props.alternates ??
+	(Object.fromEntries(
+		(Object.keys(languages) as Lang[]).map((l) => [l, `/${l}${pathWithoutLang || '/'}`]),
+	) as Record<Lang, string>);
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -34,9 +49,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<title>{title}</title>
 	</head>
 	<body>
-		<a class="skip-link" href="#container">Skip to content</a>
+		<a class="skip-link" href="#container">{t('a11y.skipToContent')}</a>
 		<main id="container" tabindex="-1">
+      <Header lang={lang} alternates={alternates} />
       <slot />
+      <Footer lang={lang} />
 		</main>
 	</body>
 </html>
