@@ -20,14 +20,14 @@ const t = useTranslations(lang);
 <style>
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    border-block: 1px solid var(--ink);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--line-var);
   }
   .stat {
     padding: 12px 24px;
   }
   .stat + .stat { 
-    border-left: 1px solid var(--line);
+    border-left: 1px solid var(--line-var);
   }
   .stat:first-child {
     padding-left: 0;
@@ -41,8 +41,18 @@ const t = useTranslations(lang);
     color: var(--text-2);
     font-size: 15px;
   }
-  @media (max-width: 520px) {      /* stacked on phones: horizontal dividers */
-    .stat { padding-inline: 0; }
-    .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 760px) { 
+    .stats {
+      grid-template-columns: 1fr;
+    }
+    .stat { 
+      padding-inline: 0;
+    }
+    .stat + .stat {
+      border-left: 0;
+      border-top: 1px
+      solid var(--rule);
+      border-left: 0;
+    }
   }
 </style>
