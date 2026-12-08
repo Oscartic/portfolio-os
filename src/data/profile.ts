@@ -86,25 +86,33 @@ export const contact: Contact = {
 /* ------------------------------------------------------------------ */
 /* Path                            */
 /* ------------------------------------------------------------------ */
-
 export const path: PathStep[] = [
   {
     step: '01',
-    meta: { en: '2017 → today', es: '2017 → Hoy' },
-    title: { en: 'FRONT-END DEVELOPER', es: 'DESARROLLADOR FRONT-END' },
-    stack: { en: 'React · TypeScript · Microfrontends', es: 'React · TypeScript · Microfrontends' },
+    meta: { en: 'Core · 5+ years', es: 'Base · 5+ años' },
+    title: { en: 'Frontend engineering', es: 'Ingeniería frontend' },
+    stack: {
+      en: 'React · TypeScript · Next.js · Microfrontends',
+      es: 'React · TypeScript · Next.js · Microfrontends',
+    },
   },
   {
     step: '02',
-    meta: { en: '[YEARS] ·Full stack', es: 'Full stack' },
-    title: { en: 'Api - Services - Monoliths', es: 'Apis - Servicios - Monolitos' },
-    stack: { en: 'Node.js · NestJS · Ruby on Rails', es: 'Node.js · NestJS · Ruby on Rails' },
+    meta: { en: 'End to end', es: 'De punta a punta' },
+    title: { en: 'APIs, BFFs & services', es: 'APIs, BFFs y servicios' },
+    stack: {
+      en: 'Node.js · NestJS · Ruby on Rails · AWS',
+      es: 'Node.js · NestJS · Ruby on Rails · AWS',
+    },
   },
   {
     step: '03',
-    meta: { en: 'learning now', es: 'Aprendiendo ahora' },
-    title: { en: 'Cloud & platform', es: 'Cloud & platform' },
-    stack: { en: 'AWS · system design', es: 'AWS · system design' },
+    meta: { en: 'Now building', es: 'Construyendo ahora' },
+    title: { en: 'AI-powered products', es: 'Productos con IA' },
+    stack: {
+      en: 'LLM APIs · RAG · Agents · Streaming UIs',
+      es: 'APIs de LLM · RAG · Agentes · UIs con streaming',
+    },
     current: true,
   },
 ];
@@ -138,37 +146,65 @@ export const stats: Stat[] = [
 
 export const work: Project[] = [
   {
-    slug: 'project-one', // TODO
-    meta: { en: '[YEAR] · [YOUR ROLE]', es: '[AÑO] · [TU ROL]' }, // TODO
-    title: { en: '[PROJECT NAME]', es: '[NOMBRE DEL PROYECTO]' }, // TODO
+    slug: 'Falabella - support app', 
+    meta: { en: 'Side project · 2026', es: 'Proyecto personal · 2026' },
+    title: { en: 'LotoStack', es: 'LotoStack' },
     body: {
-      en: '[One or two sentences: the problem and what you built.]', // TODO
-      es: '[Una o dos frases: el problema y lo que construiste.]', // TODO
+      en: "A full-stack app that collects Chilean lottery results and computes number-frequency stats. I swapped a headless-browser scraper for the site's internal API — simpler, faster and cheaper to run.",
+      es: 'App full stack que recopila resultados de la lotería chilena y calcula la frecuencia de cada número. Reemplacé un scraper con navegador headless por la API interna del sitio: más simple, rápido y barato de operar.',
+    },
+    result: { en: '5,469 draws backfilled into Postgres', es: '5.469 sorteos cargados en Postgres' },
+    stack: 'NestJS · React · PostgreSQL · Cron',
+    demoUrl: undefined, // TODO: add once deployed
+    sourceUrl: 'https://github.com/Oscartic', // TODO: link the exact repo
+    },
+   {
+    slug: 'CX-Actions [SDK]',
+    meta: { en: 'Mercado Libre · 2026', es: 'Mercado Libre · 2026' },
+    title: { en: 'A React hooks SDK for customer-service actions', es: 'Un SDK de hooks de React para las acciones de atención' },
+    body: {
+      en: 'Designed and built an SDK of React hooks that lets any customer-service frontend list, run and hide case actions with just a case ID and an origin. It is event-driven: the SDK never calls an API — a central hub decides which actions exist, who may run them, and runs them. Every call carries its origin and reason, so actions can be audited.', 
+      es: 'Diseñé y construí un SDK de hooks de React que permite a cualquier frontend de atención listar, ejecutar y ocultar acciones de un caso con solo un ID de caso y un origen. Funciona por eventos: el SDK nunca llama a una API — un hub central decide qué acciones existen, quién puede ejecutarlas y las ejecuta. Cada llamada registra su origen y motivo, así las acciones se pueden auditar.',
     },
     result: {
-      en: '[YOUR METRIC], e.g. load time cut by 40%', // TODO
-      es: '[TU MÉTRICA], p. ej. tiempo de carga un 40% menor', // TODO
+      en: 'A single, standardized contract for all CX widgets — used by 5 teams, eliminating friction related to API permissions.', // TODO
+      es: 'un solo contrato tipado para todos los widgets de CX · 5 equipos que lo usan eliminando fricciones de permisos de API', // TODO
     },
-    stack: '[TECH] · [TECH] · [TECH]', // TODO
-    caseUrl: { en: '/en/work/project-one/', es: '/es/work/project-one/' }, // TODO (u omítelo si no hay caso de estudio)
-    demoUrl: 'https://[DEMO URL]', // TODO (u omítelo)
+    stack: 'React hooks · Event-driven · Lerna monorepo · Rollup · Jest',
     sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', // TODO (u omítelo)
     dark: true,
   },
   {
-    slug: 'project-two', // TODO
-    meta: { en: '[YEAR] · [YOUR ROLE]', es: '[AÑO] · [TU ROL]' }, // TODO
-    title: { en: '[PROJECT NAME]', es: '[NOMBRE DEL PROYECTO]' }, // TODO
+    slug: 'Mercado Libre - rep states', // TODO
+    meta: { en: 'Mercado Libre · 2024', es: 'Mercado Libre · 2024' }, // TODO
+    title: { en: 'Live agent status, right in the service hub', es: 'Estado del ejecutivo en vivo, dentro del hub de atención' }, // TODO
     body: {
-      en: '[One or two sentences: the problem and what you built.]', // TODO
-      es: '[Una o dos frases: el problema y lo que construiste.]', // TODO
+      en: 'Built a navbar status indicator for customer service reps: current state with a live timer, the next scheduled state, and a one-click switcher — no more jumping to another tool. It syncs every 10 seconds with other systems and shipped behind a feature flag.', // TODO
+      es: 'Construí un indicador de estado en la barra de navegación para los ejecutivos de atención: estado actual con cronómetro en vivo, el próximo estado programado y un selector para cambiarlo sin salir a otra herramienta. Se sincroniza cada 10 segundos con otros sistemas y se lanzó detrás de un feature flag.', // TODO
     },
     result: {
-      en: '[YOUR METRIC]', // TODO
-      es: '[TU MÉTRICA]', // TODO
+      en: '130K+ Reps use the tool, with productivity metrics and 100% adoption.',
+      es: '130K+ ejecutivos de atención usando la herramienta con metricas de productividad y 100% de adherencia',
     },
-    stack: '[TECH] · [TECH]', // TODO
+    stack: 'React · Custom hooks · Node.js BFF · Feature flags',
+    caseUrl: { en: '/en/work/project-one/', es: '/es/work/project-one/' },
+    demoUrl: 'https://[DEMO URL]', // TODO (u omítelo)
     sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', // TODO (u omítelo)
+  },
+  {
+    slug: 'Falabella - support app', 
+    meta: { en: 'Falabella · 2022', es: 'Falabella · 2022' }, 
+    title: { en: 'A self-service support console for the order middleware', es: 'Consola de soporte autoservicio para el middleware de órdenes' },
+    body: {
+      en: 'Built the operations console for the middleware that processes orders, stock and prices for Falabella and Sodimac across 7 tenants in 4 countries. Support can detect, investigate, re-queue and verify orders in bulk — without touching the database or asking developers for help.',
+      es: 'Construí la consola de operaciones del middleware que procesa órdenes, stock y precios de Falabella y Sodimac en 7 tenants y 4 países. Soporte puede detectar, investigar, reencolar y verificar órdenes de forma masiva, sin tocar la base de datos ni pedir ayuda a desarrollo.',
+    },
+    result: {
+      en: 'Development team stopped handling first-level support · resolution time reduced by 70%',
+      es: 'Desarrollo dejó de atender el soporte de primer nivel · se disminuye en un 70% el tiempo de resolución',
+    },
+    stack: 'Next.js (static export) · Azure Functions BFF · JWT + per-country roles',
+    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]',
   },
 ];
 
@@ -193,7 +229,7 @@ export const experience: Job[] = [
   },
   {
     company: 'Falabella FTC',
-    role: { en: '', es: 'Full Stack Developer' },
+    role: { en: 'Full Stack Developer', es: 'Full Stack Developer' },
     start: { en: 'Nov 2021', es: 'Nov 2021' },
     end: { en: 'Nov 2022', es: 'Nov 2022' },
     summary: {

@@ -30,15 +30,15 @@ export const ui = {
 
     // Hero
     'hero.eyebrow': 'Santiago, Chile · UTC−3 · full overlap with US hours',
-    'hero.title': "I build fast, reliable frontends — and I'm learning the cloud they run on.",
-    'hero.intro': 'Senior Frontend Engineer moving into cloud & platform engineering. 8+ years shipping products used across Latin America, most recently at Mercado Libre and Falabella.', 
+    'hero.title': 'I build the interfaces where people and AI work together.',
+    'hero.intro': 'Senior Frontend Engineer with 5+ years shipping products used across Latin America at Mercado Libre and Falabella. Now focused on AI-powered products: LLM integrations, streaming and agent UIs, and making AI features fast, reliable, and actually usable.', 
     'hero.cta.work': 'See my work',
     'hero.cta.cv': 'Download CV',
     'path.label': 'Career path',
 
     // Work
     'work.title': 'Selected work',
-    'work.formula': 'Problem → solution → result', // TODO: confirm
+    'work.formula': 'Problem → solution → result', 
     'work.result': 'Result',
     'work.case': 'Read the case study',
     'work.demo': 'Live demo',
@@ -88,15 +88,15 @@ export const ui = {
 
     // Hero
     'hero.eyebrow': 'Santiago, Chile · UTC−3 · horario compatible con EE. UU.',
-    'hero.title': 'Construyo frontends rápidos y confiables — y estoy aprendiendo la nube donde corren.',
-    'hero.intro': 'Senior Frontend Engineer en transición hacia cloud y plataforma. Más de 8 años construyendo productos usados en toda Latinoamérica, más recientemente en Mercado Libre y Falabella.',
+    'hero.title': 'Diseño y desarrollo las interfaces donde las personas y la IA colaboran.',
+    'hero.intro': 'Ingeniero frontend sénior con más de 5 años de experiencia lanzando productos utilizados en toda América Latina, en empresas como Mercado Libre y Falabella. Actualmente, me centro en productos basados ​​en IA: integraciones de LLM, interfaces para sistemas de streaming y agentes, y en lograr que las funcionalidades de IA sean rápidas, fiables y realmente útiles.',
     'hero.cta.work': 'Ver mi trabajo',
     'hero.cta.cv': 'Descargar CV',
     'path.label': 'Trayectoria',
 
     // Work
     'work.title': 'Trabajo destacado',
-    'work.formula': 'Problema → solución → resultado', // TODO: confirm
+    'work.formula': 'Problema → solución → resultado',
     'work.result': 'Resultado',
     'work.case': 'Leer el caso de estudio',
     'work.demo': 'Demo en vivo',
@@ -104,7 +104,7 @@ export const ui = {
 
     // Experience
     'exp.title': 'Experiencia',
-    'exp.intro': 'Cinco años en e-commerce, atención al cliente y productos software.', // TODO
+    'exp.intro': 'Cinco años en e-commerce, atención al cliente y productos software.',
     'exp.cv': 'Descargar CV completo',
     'exp.education': 'Formación',
     'exp.present': 'Actualidad',
