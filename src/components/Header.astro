@@ -66,7 +66,7 @@ const links = [
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: var(--accent);
+    background: var(--accent-text);
     color: var(--bg);
     font: 600 16px/1 var(--font-display);
   }
@@ -92,7 +92,7 @@ const links = [
   }
   .nav > a:hover {
     text-decoration: none;
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .lang {
     display: inline-flex;
@@ -102,7 +102,8 @@ const links = [
     font: 500 13px/1 var(--font-mono);
   }
   .lang a {
-    padding: 9px 12px; text-decoration: none;
+    padding: 9px 12px; 
+    text-decoration: none;
     color: var(--ink);
      transition:
     color 0.3s ease,
@@ -112,8 +113,8 @@ const links = [
     box-shadow 0.3s ease;
   }
   .lang a:hover {
-    color: var(--bg);
-    background-color: var(--accent);
+    color: var(--accent-text);
+    background-color: var(--text-1);
   }
   .lang a[aria-current='true'] {
     background: var(--ink);

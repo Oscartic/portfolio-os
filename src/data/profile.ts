@@ -84,40 +84,6 @@ export const contact: Contact = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Path                            */
-/* ------------------------------------------------------------------ */
-export const path: PathStep[] = [
-  {
-    step: '01',
-    meta: { en: 'Core · 5+ years', es: 'Base · 5+ años' },
-    title: { en: 'Frontend engineering', es: 'Ingeniería frontend' },
-    stack: {
-      en: 'React · TypeScript · Next.js · Microfrontends',
-      es: 'React · TypeScript · Next.js · Microfrontends',
-    },
-  },
-  {
-    step: '02',
-    meta: { en: 'End to end', es: 'De punta a punta' },
-    title: { en: 'APIs, BFFs & services', es: 'APIs, BFFs y servicios' },
-    stack: {
-      en: 'Node.js · NestJS · Ruby on Rails · AWS',
-      es: 'Node.js · NestJS · Ruby on Rails · AWS',
-    },
-  },
-  {
-    step: '03',
-    meta: { en: 'Now building', es: 'Construyendo ahora' },
-    title: { en: 'AI-powered products', es: 'Productos con IA' },
-    stack: {
-      en: 'LLM APIs · RAG · Agents · Streaming UIs',
-      es: 'APIs de LLM · RAG · Agentes · UIs con streaming',
-    },
-    current: true,
-  },
-];
-
-/* ------------------------------------------------------------------ */
 /* Stats                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -146,14 +112,14 @@ export const stats: Stat[] = [
 
 export const work: Project[] = [
   {
-    slug: 'Falabella - support app', 
+    slug: 'Lotostack app', 
     meta: { en: 'Side project · 2026', es: 'Proyecto personal · 2026' },
     title: { en: 'LotoStack', es: 'LotoStack' },
     body: {
-      en: "A full-stack app that collects Chilean lottery results and computes number-frequency stats. I swapped a headless-browser scraper for the site's internal API — simpler, faster and cheaper to run.",
-      es: 'App full stack que recopila resultados de la lotería chilena y calcula la frecuencia de cada número. Reemplacé un scraper con navegador headless por la API interna del sitio: más simple, rápido y barato de operar.',
+      en: "A full-stack app for Chilean lottery results with an AI assistant that answers questions about the data in plain language. I also tested whether a model can predict draws: backtesting confirmed it can't beat chance, and I documented why.",
+      es: 'App full stack con los resultados de la lotería chilena y un asistente con IA que responde preguntas sobre los datos en lenguaje natural. También probé si un modelo puede predecir sorteos: el backtesting confirmó que no supera al azar, y documenté por qué.',
     },
-    result: { en: '5,469 draws backfilled into Postgres', es: '5.469 sorteos cargados en Postgres' },
+    result: { en: '5,469 draws analyzed · model vs. chance', es: '5.469 sorteos analizados · el modelo vs. el azar' },
     stack: 'NestJS · React · PostgreSQL · Cron',
     demoUrl: undefined, // TODO: add once deployed
     sourceUrl: 'https://github.com/Oscartic', // TODO: link the exact repo
@@ -184,7 +150,7 @@ export const work: Project[] = [
     },
     result: {
       en: '130K+ Reps use the tool, with productivity metrics and 100% adoption.',
-      es: '130K+ ejecutivos de atención usando la herramienta con metricas de productividad y 100% de adherencia',
+      es: '130K+ ejecutivos de atención usando la herramienta con métricas de productividad y 100% de adherencia.',
     },
     stack: 'React · Custom hooks · Node.js BFF · Feature flags',
     caseUrl: { en: '/en/work/project-one/', es: '/es/work/project-one/' },
@@ -299,6 +265,40 @@ export const education: Study[] = [
     school: 'INACAP',
     program: { en: 'Computer Engineering', es: 'Ingeniería en Informática' },
     years: '2013–2018',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Path                                                               */
+/* ------------------------------------------------------------------ */
+export const path: PathStep[] = [
+  {
+    step: '01',
+    meta: { en: 'Core · 5+ years', es: 'Base · 5+ años' },
+    title: { en: 'Frontend engineering', es: 'Ingeniería frontend' },
+    stack: {
+      en: 'React · TypeScript · Next.js · Microfrontends',
+      es: 'React · TypeScript · Next.js · Microfrontends',
+    },
+  },
+  {
+    step: '02',
+    meta: { en: 'End to end', es: 'De punta a punta' },
+    title: { en: 'APIs, BFFs & services', es: 'APIs, BFFs y servicios' },
+    stack: {
+      en: 'Node.js · NestJS · Ruby on Rails · AWS',
+      es: 'Node.js · NestJS · Ruby on Rails · AWS',
+    },
+  },
+  {
+    step: '03',
+    meta: { en: 'Now building', es: 'Construyendo ahora' },
+    title: { en: 'AI-powered products', es: 'Productos con IA' },
+    stack: {
+      en: 'LLM APIs · RAG · Agents · Streaming UIs',
+      es: 'APIs de LLM · RAG · Agentes · UIs con streaming',
+    },
+    current: true,
   },
 ];
 

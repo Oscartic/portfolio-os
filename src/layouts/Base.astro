@@ -22,6 +22,30 @@ const {
 
 const t = useTranslations(lang);
 
+const titles = {
+  es: 'Oscar Ballesteros — Senior Frontend Engineer (React, TypeScript, IA) · Santiago',
+  en: 'Oscar Ballesteros — Senior Frontend Engineer (React, TypeScript, AI) · Santiago',
+};
+const descriptions = {
+  es: 'Ingeniero frontend sénior con más de 5 años en e-commerce a gran escala (Mercado Libre, Falabella). React, TypeScript y productos con IA.',
+  en: 'Senior frontend engineer with 5+ years in large-scale e-commerce (Mercado Libre, Falabella). React, TypeScript and AI-powered products.',
+};
+const pageTitle = title ?? titles[lang];
+const pageDesc = description ?? descriptions[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Oscar Ballesteros',
+  jobTitle: 'Senior Frontend Engineer',
+  url: Astro.site,
+  image: new URL('/og.png', Astro.site),
+  address: { '@type': 'PostalAddress', addressLocality: 'Santiago', addressCountry: 'CL' },
+  knowsAbout: ['React', 'TypeScript', 'Node.js', 'Astro', 'LLM'],
+  sameAs: ['https://github.com/Oscartic', 'https://www.linkedin.com/in/oscarballesteros/'],
+};
+
 const pathWithoutLang = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), '');
 const alternates =
 	Astro.props.alternates ??
@@ -37,14 +61,33 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalURL} />
+
+    <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />
+		
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oscar Ballesteros" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" /> 
 
 		<Font cssVariable="--font-display" preload />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-mono" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
 
 		<title>{title}</title>
 	</head>
