@@ -14,6 +14,7 @@ export const ui = {
 
     // Metadatos
     'meta.description': 'Portfolio of Oscar Ballesteros',
+    'meta.image-alt': 'Oscar Ballesteros, Software Engineer',
 
     // Navegación
     'nav.home': 'Home',
@@ -72,6 +73,7 @@ export const ui = {
 
     // Metadatos
     'meta.description': 'Portfolio de Oscar Ballesteros',
+    'meta.image-alt': 'Oscar Ballesteros, Software Engineer',
 
     // Navegación
     'nav.home': 'Inicio',

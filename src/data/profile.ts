@@ -84,40 +84,6 @@ export const contact: Contact = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Path                            */
-/* ------------------------------------------------------------------ */
-export const path: PathStep[] = [
-  {
-    step: '01',
-    meta: { en: 'Core · 5+ years', es: 'Base · 5+ años' },
-    title: { en: 'Frontend engineering', es: 'Ingeniería frontend' },
-    stack: {
-      en: 'React · TypeScript · Next.js · Microfrontends',
-      es: 'React · TypeScript · Next.js · Microfrontends',
-    },
-  },
-  {
-    step: '02',
-    meta: { en: 'End to end', es: 'De punta a punta' },
-    title: { en: 'APIs, BFFs & services', es: 'APIs, BFFs y servicios' },
-    stack: {
-      en: 'Node.js · NestJS · Ruby on Rails · AWS',
-      es: 'Node.js · NestJS · Ruby on Rails · AWS',
-    },
-  },
-  {
-    step: '03',
-    meta: { en: 'Now building', es: 'Construyendo ahora' },
-    title: { en: 'AI-powered products', es: 'Productos con IA' },
-    stack: {
-      en: 'LLM APIs · RAG · Agents · Streaming UIs',
-      es: 'APIs de LLM · RAG · Agentes · UIs con streaming',
-    },
-    current: true,
-  },
-];
-
-/* ------------------------------------------------------------------ */
 /* Stats                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -299,6 +265,40 @@ export const education: Study[] = [
     school: 'INACAP',
     program: { en: 'Computer Engineering', es: 'Ingeniería en Informática' },
     years: '2013–2018',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Path                                                               */
+/* ------------------------------------------------------------------ */
+export const path: PathStep[] = [
+  {
+    step: '01',
+    meta: { en: 'Core · 5+ years', es: 'Base · 5+ años' },
+    title: { en: 'Frontend engineering', es: 'Ingeniería frontend' },
+    stack: {
+      en: 'React · TypeScript · Next.js · Microfrontends',
+      es: 'React · TypeScript · Next.js · Microfrontends',
+    },
+  },
+  {
+    step: '02',
+    meta: { en: 'End to end', es: 'De punta a punta' },
+    title: { en: 'APIs, BFFs & services', es: 'APIs, BFFs y servicios' },
+    stack: {
+      en: 'Node.js · NestJS · Ruby on Rails · AWS',
+      es: 'Node.js · NestJS · Ruby on Rails · AWS',
+    },
+  },
+  {
+    step: '03',
+    meta: { en: 'Now building', es: 'Construyendo ahora' },
+    title: { en: 'AI-powered products', es: 'Productos con IA' },
+    stack: {
+      en: 'LLM APIs · RAG · Agents · Streaming UIs',
+      es: 'APIs de LLM · RAG · Agentes · UIs con streaming',
+    },
+    current: true,
   },
 ];
 
