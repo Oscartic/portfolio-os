@@ -310,14 +310,16 @@ export const now: Now = {
   updated: '2026-12-02', // TODO: actualízala cada vez que cambies la lista
   items: {
     en: [
-      'Building this portfolio with Astro',
-      '[WHAT YOU ARE LEARNING]', // TODO
-      '[WHAT YOU ARE READING OR WORKING ON]', // TODO
+    "Building with AI: adding an assistant to LotoStack that answers questions about the data in plain language (text-to-SQL), with validation and safety limits.",
+    "Testing a hypothesis properly: can a model predict the lottery? I'm measuring it with backtesting against chance. Spoiler: probably not, and I'll document why.",
+    "Reading AI Engineering and experimenting with local models, to understand what's behind the APIs I integrate.",
+    "Going deeper on system design and AWS, to make better end-to-end architecture decisions."
     ],
     es: [
-      'Construyendo este portfolio con Astro',
-      '[QUÉ ESTÁS APRENDIENDO]', // TODO
-      '[QUÉ ESTÁS LEYENDO O EN QUÉ TRABAJAS]', // TODO
+      'Construyendo con IA: sumo a LotoStack un asistente que responde preguntas sobre los datos en lenguaje natural (text-to-SQL), con validación y límites de seguridad.',
+      'Probando una hipótesis con rigor: ¿puede un modelo predecir la lotería? Lo estoy midiendo con backtesting contra el azar. Spoiler: probablemente no, y voy a documentar por qué.', // TODO
+      'Leyendo AI Engineering y experimentando con modelos locales, para entender qué hay detrás de las APIs que integro.',
+      'Profundizando en diseño de sistemas y AWS, para tomar mejores decisiones de arquitectura de punta a punta.'
     ],
   },
 };
