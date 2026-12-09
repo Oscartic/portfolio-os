@@ -1,0 +1,84 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { contact } from '../data/profile';
+import Portrait from './Portrait.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<section class="hero">
+  <div class="copy">
+    <p class="eyebrow accent">{t('hero.eyebrow')}</p>
+    <h1>{t('hero.title')}</h1>
+    <p class="intro">{t('hero.intro')}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">{t('hero.cta.work')} <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-secondary" href={contact.cv[lang]} download>{t('hero.cta.cv')}</a>
+      <a class="plain" href={contact.github} rel="me">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="plain" href={contact.linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <Portrait lang={lang} />
+  <!-- <ol class="path" aria-label={t('path.label')}>
+    {
+      path.map((p) => (
+        <li class:list={['node', { current: p.current }]}>
+          <p class="meta">{p.step} · {p.meta[lang]}</p>
+          <p class="title">{p.title[lang]}</p>
+          <p class="stack">{p.stack[lang]}</p>
+        </li>
+      ))
+    }
+  </ol> -->
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+    padding: clamp(48px, 8vw, 104px) 0 64px;
+  }
+  .copy {
+    flex: 999 1 560px;
+    min-width: 0;
+  }
+  .accent {
+    color: var(--accent-text);
+    text-transform: none;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font: 900 clamp(40px, 6vw, 72px)/1.02 var(--font-display);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .intro {
+    margin-top: 24px;
+    max-width: 58ch;
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--text-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 32px;
+  }
+  .plain {
+    color: var(--text-1);
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 8px;
+  }
+  .plain:hover {
+    color: var(--accent);
+  }
+</style>

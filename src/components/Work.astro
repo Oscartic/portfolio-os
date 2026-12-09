@@ -1,0 +1,102 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { work } from '../data/profile';
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<section id="work" class="section">
+  <div class="section-head">
+    <h2 class="h2">{t('work.title')}</h2>
+    <p class="eyebrow">{t('work.formula')}</p>
+  </div>
+  <div class="grid">
+    {
+      work.map((w) => (
+        <article class:list={['card', { dark: w.dark }]}>
+          <p class="eyebrow">{w.meta[lang]}</p>
+          <h3>{w.title[lang]}</h3>
+          <p class="body">{w.body[lang]}</p>
+          <p class="result">
+            <strong>{t('work.result')}:</strong> {w.result[lang]}
+          </p>
+          <p class="stack mono">{w.stack}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px; 
+    margin-top: 32px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  h3 {
+    font: 600 26px/1.15 var(--font-display);
+  }
+  .body {
+    color: var(--text-2);
+  }
+  .result {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    font-size: 15px;
+  }
+  .stack {
+    font-size: 13px; 
+    color: var(--text-2);
+  }
+  .links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }  /* pushes links to the bottom */
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  /* LotoStack card */
+  .dark {
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+    border-color: var(--invert-bg);
+  }
+  .dark .eyebrow, .dark .body, .dark .stack {
+    color: var(--invert-2);
+  }
+  .dark .result {
+    background: var(--invert-surface);
+  }
+  @media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>

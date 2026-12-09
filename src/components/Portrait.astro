@@ -1,0 +1,40 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { Image } from 'astro:assets';
+import portrait from '@/assets/oscar-portrait.png';
+import { useTranslations } from '@/i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<figure class="portrait">
+  <Image
+    src={portrait}
+    alt={t('meta.image-alt')}
+    sizes="(max-width: 760px) 100vw, 400px"
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+  />
+</figure>
+
+<style>
+  .portrait {
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 400px;
+    margin: 0;
+    border-radius: 16px; 
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+  }
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 16px; 
+    border: 1px solid var(--muted);
+  }
+</style>
