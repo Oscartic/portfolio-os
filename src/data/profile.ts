@@ -78,8 +78,8 @@ export const contact: Contact = {
   github: 'https://github.com/oscartic',
   linkedin: 'https://www.linkedin.com/in/oscarballesteros',
   cv: {
-    en: '/cv/[YOUR-CV-EN].pdf', //* public/cv/
-    es: '/cv/[TU-CV-ES].pdf', //* public/cv/
+    en: '/cv/OscarBallesteros-cv.pdf',
+    es: '/cv/OscarBallesteros-cv[es].pdf',
   },
 };
 
@@ -112,19 +112,20 @@ export const stats: Stat[] = [
 
 export const work: Project[] = [
   {
-    slug: 'Lotostack app', 
+    slug: 'lotostack',
     meta: { en: 'Side project · 2026', es: 'Proyecto personal · 2026' },
     title: { en: 'LotoStack', es: 'LotoStack' },
     body: {
-      en: "A full-stack app for Chilean lottery results with an AI assistant that answers questions about the data in plain language. I also tested whether a model can predict draws: backtesting confirmed it can't beat chance, and I documented why.",
-      es: 'App full stack con los resultados de la lotería chilena y un asistente con IA que responde preguntas sobre los datos en lenguaje natural. También probé si un modelo puede predecir sorteos: el backtesting confirmó que no supera al azar, y documenté por qué.',
+      en: "A full-stack app built on Chilean lottery results. I'm adding an AI assistant that answers questions about the data in plain language, and testing with backtesting whether a model can predict draws better than chance.",
+      es: 'App full stack construida sobre los resultados de la lotería chilena. Estoy sumando un asistente con IA que responde preguntas sobre los datos en lenguaje natural, y probando con backtesting si un modelo puede predecir sorteos mejor que el azar.',
     },
-    result: { en: '5,469 draws analyzed · model vs. chance', es: '5.469 sorteos analizados · el modelo vs. el azar' },
-    stack: 'NestJS · React · PostgreSQL · Cron',
-    demoUrl: undefined, // TODO: add once deployed
-    sourceUrl: 'https://github.com/Oscartic', // TODO: link the exact repo
-    },
-   {
+    // TODO: when the experiment is done → '5,469 draws · model vs. chance: 0.87 vs 0.88 hits (p = …)'
+    result: { en: '5,469 draws collected and analyzed', es: '5.469 sorteos recopilados y analizados' },
+    stack: 'NestJS · React · PostgreSQL · LLM (text-to-SQL)',
+    demoUrl: undefined,   // TODO: add once deployed
+    sourceUrl: undefined, // TODO: link the exact repo (e.g. https://github.com/Oscartic/lotostack) if it's public
+},
+  {
     slug: 'CX-Actions [SDK]',
     meta: { en: 'Mercado Libre · 2026', es: 'Mercado Libre · 2026' },
     title: { en: 'A React hooks SDK for customer-service actions', es: 'Un SDK de hooks de React para las acciones de atención' },
@@ -137,25 +138,25 @@ export const work: Project[] = [
       es: 'un solo contrato tipado para todos los widgets de CX · 5 equipos que lo usan eliminando fricciones de permisos de API', // TODO
     },
     stack: 'React hooks · Event-driven · Lerna monorepo · Rollup · Jest',
-    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', // TODO (u omítelo)
+    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', 
     dark: true,
   },
   {
-    slug: 'Mercado Libre - rep states', // TODO
-    meta: { en: 'Mercado Libre · 2024', es: 'Mercado Libre · 2024' }, // TODO
+    slug: 'Mercado Libre - rep states',
+    meta: { en: 'Mercado Libre · 2024', es: 'Mercado Libre · 2024' },
     title: { en: 'Live agent status, right in the service hub', es: 'Estado del ejecutivo en vivo, dentro del hub de atención' }, // TODO
     body: {
       en: 'Built a navbar status indicator for customer service reps: current state with a live timer, the next scheduled state, and a one-click switcher — no more jumping to another tool. It syncs every 10 seconds with other systems and shipped behind a feature flag.', // TODO
       es: 'Construí un indicador de estado en la barra de navegación para los ejecutivos de atención: estado actual con cronómetro en vivo, el próximo estado programado y un selector para cambiarlo sin salir a otra herramienta. Se sincroniza cada 10 segundos con otros sistemas y se lanzó detrás de un feature flag.', // TODO
     },
     result: {
-      en: '130K+ Reps use the tool, with productivity metrics and 100% adoption.',
-      es: '130K+ ejecutivos de atención usando la herramienta con métricas de productividad y 100% de adherencia.',
+      en: 'Became the only way reps manage their status — 100% adoption across 130k+ customer service reps',
+      es: 'Se convirtió en la única forma de gestionar estados — 100% de adopción entre 130k+ ejecutivos de atención',
     },
     stack: 'React · Custom hooks · Node.js BFF · Feature flags',
     caseUrl: { en: '/en/work/project-one/', es: '/es/work/project-one/' },
-    demoUrl: 'https://[DEMO URL]', // TODO (u omítelo)
-    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]', // TODO (u omítelo)
+    demoUrl: 'https://[DEMO URL]',
+    sourceUrl: 'https://github.com/[YOUR USER]/[REPO]',
   },
   {
     slug: 'Falabella - support app', 
@@ -310,14 +311,16 @@ export const now: Now = {
   updated: '2026-12-02', // TODO: actualízala cada vez que cambies la lista
   items: {
     en: [
-      'Building this portfolio with Astro',
-      '[WHAT YOU ARE LEARNING]', // TODO
-      '[WHAT YOU ARE READING OR WORKING ON]', // TODO
+    "Building with AI: adding an assistant to LotoStack that answers questions about the data in plain language (text-to-SQL), with validation and safety limits.",
+    "Testing a hypothesis properly: can a model predict the lottery? I'm measuring it with backtesting against chance. Spoiler: probably not, and I'll document why.",
+    "Reading AI Engineering and experimenting with local models, to understand what's behind the APIs I integrate.",
+    "Going deeper on system design and AWS, to make better end-to-end architecture decisions."
     ],
     es: [
-      'Construyendo este portfolio con Astro',
-      '[QUÉ ESTÁS APRENDIENDO]', // TODO
-      '[QUÉ ESTÁS LEYENDO O EN QUÉ TRABAJAS]', // TODO
+      'Construyendo con IA: sumo a LotoStack un asistente que responde preguntas sobre los datos en lenguaje natural (text-to-SQL), con validación y límites de seguridad.',
+      'Probando una hipótesis con rigor: ¿puede un modelo predecir la lotería? Lo estoy midiendo con backtesting contra el azar. Spoiler: probablemente no, y voy a documentar por qué.', // TODO
+      'Leyendo AI Engineering y experimentando con modelos locales, para entender qué hay detrás de las APIs que integro.',
+      'Profundizando en diseño de sistemas y AWS, para tomar mejores decisiones de arquitectura de punta a punta.'
     ],
   },
 };

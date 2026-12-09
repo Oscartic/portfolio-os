@@ -47,19 +47,19 @@ export const ui = {
 
     // Experience
     'exp.title': 'Experience',
-    'exp.intro': 'Five years across e-commerce, customer service and industrial software.', // TODO
+    'exp.intro': 'Five years across e-commerce, customer service and industrial software.',
     'exp.cv': 'Download full CV',
     'exp.education': 'Education',
     'exp.present': 'Present',
 
     // Now
     'now.eyebrow': 'Now',
-    'now.title': 'What I’m up to',
+    'now.title': "What I'm focused on",
 
     // Contact
-    'contact.title': 'Let’s talk',
-    'contact.text': '[One sentence: what kind of work or conversations you are open to.]', // TODO
-
+    'contact.title': "Let's build something together.",
+    'contact.text': "I'm looking for my next challenge as a Software Engineer on teams building AI-powered products, remote or hybrid in Santiago. If you have a project or an opening where I'd be a good fit, send me a message and I'll get back to you soon.",
+    'contact.send': 'Email me', 
     //Stats 
     'stats.label': 'Key figures',
 
@@ -113,11 +113,12 @@ export const ui = {
 
     // Now
     'now.eyebrow': 'Ahora',
-    'now.title': 'En qué estoy ahora',
+    'now.title': 'En qué estoy enfocado',
 
     // Contact
-    'contact.title': 'Hablemos',
-    'contact.text': '[Una frase: qué tipo de trabajo o conversaciones te interesan.]', // TODO
+    'contact.title': 'Construyamos algo juntos.',
+    'contact.text': 'Busco mi próximo desafío como Software Engineer en equipos que construyen productos con IA, de forma remota o híbrida en Santiago. Si tienes un proyecto o una vacante donde encaje, escríbeme y te respondo pronto.',
+    'contact.send': 'Escríbeme',
 
         //Stats 
     'stats.label': 'Key figures',
