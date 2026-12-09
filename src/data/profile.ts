@@ -88,22 +88,10 @@ export const contact: Contact = {
 /* ------------------------------------------------------------------ */
 
 export const stats: Stat[] = [
-  {
-    value: '5+',
-    label: { en: 'years of experience building software', es: 'años de experiencia construyendo software' },
-  },
-  {
-    value: '130K+',
-    label: { en: 'customer service reps tracked by a module I built at Mercado Libre', es: 'ejecutivos de atención medidos por un módulo que construí en Mercado Libre' },
-  },
-  {
-    value: '4',
-    label: { en: 'countries kept in sync — stock, prices and products for Falabella, Sodimac and Linio', es: 'países sincronizados — stock, precios y productos de Falabella, Sodimac y Linio' }, // TODO
-  },
-   {
-    value: '5',
-    label: { en: 'companies, from startups to the largest e-commerce in LatAm', es: 'empresas, desde startups hasta el mayor e-commerce de Latinoamérica' }, // TODO
-  },
+{ value: '5+',   label: { es: 'años en e-commerce a gran escala', en: 'years in large-scale e-commerce' } },
+  { value: '130K+', label: { es: 'ejecutivos de atención usan herramientas que construí', en: 'customer service reps use tools I built' } },
+  { value: '5',    label: { es: 'equipos usan el SDK de acciones que diseñé', en: 'teams use the actions SDK I designed' } },
+  { value: '70%',  label: { es: 'menos tiempo de resolución de incidentes', en: 'faster incident resolution' } },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -312,13 +300,11 @@ export const now: Now = {
   items: {
     en: [
     "Building with AI: adding an assistant to LotoStack that answers questions about the data in plain language (text-to-SQL), with validation and safety limits.",
-    "Testing a hypothesis properly: can a model predict the lottery? I'm measuring it with backtesting against chance. Spoiler: probably not, and I'll document why.",
     "Reading AI Engineering and experimenting with local models, to understand what's behind the APIs I integrate.",
     "Going deeper on system design and AWS, to make better end-to-end architecture decisions."
     ],
     es: [
       'Construyendo con IA: sumo a LotoStack un asistente que responde preguntas sobre los datos en lenguaje natural (text-to-SQL), con validación y límites de seguridad.',
-      'Probando una hipótesis con rigor: ¿puede un modelo predecir la lotería? Lo estoy midiendo con backtesting contra el azar. Spoiler: probablemente no, y voy a documentar por qué.', // TODO
       'Leyendo AI Engineering y experimentando con modelos locales, para entender qué hay detrás de las APIs que integro.',
       'Profundizando en diseño de sistemas y AWS, para tomar mejores decisiones de arquitectura de punta a punta.'
     ],

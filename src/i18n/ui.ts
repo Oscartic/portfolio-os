@@ -13,7 +13,8 @@ export const ui = {
     'a11y.skipToContent': 'Skip to content',
 
     // Metadatos
-    'meta.description': 'Portfolio of Oscar Ballesteros',
+    'meta.title': 'Oscar Ballesteros — Software Engineer (React, TypeScript, AI) · Santiago',
+    'meta.description': 'Software Engineer with 5+ years in large-scale e-commerce (Mercado Libre, Falabella). React, TypeScript and AI-powered products.',
     'meta.image-alt': 'Oscar Ballesteros, Software Engineer',
 
     // Navegación
@@ -32,8 +33,7 @@ export const ui = {
     // Hero
     'hero.eyebrow': 'Santiago, Chile · UTC−3 · full overlap with US hours',
     'hero.title': 'I build the interfaces where people and AI work together.',
-    'hero.intro': 'Senior Frontend Engineer with 5+ years shipping products used across Latin America at Mercado Libre and Falabella. Now focused on AI-powered products: LLM integrations, streaming and agent UIs, and making AI features fast, reliable, and actually usable.', 
-    'hero.cta.work': 'See my work',
+'hero.intro': 'Software Engineer with 5+ years of experience shipping products used in several Latin American countries, at companies like Mercado Libre and Falabella. I currently focus on AI-powered products: LLM integrations and interfaces that make AI features fast, reliable and genuinely useful.',    'hero.cta.work': 'See my work',
     'hero.cta.cv': 'Download CV',
     'path.label': 'Career path',
 
@@ -72,7 +72,8 @@ export const ui = {
     'a11y.skipToContent': 'Saltar al contenido',
 
     // Metadatos
-    'meta.description': 'Portfolio de Oscar Ballesteros',
+    'meta.title': 'Oscar Ballesteros — Software Engineer (React, TypeScript, IA) · Santiago',
+    'meta.description': 'Software Engineer con más de 5 años en e-commerce a gran escala (Mercado Libre, Falabella). React, TypeScript y productos con IA.',
     'meta.image-alt': 'Oscar Ballesteros, Software Engineer',
 
     // Navegación
@@ -91,8 +92,7 @@ export const ui = {
     // Hero
     'hero.eyebrow': 'Santiago, Chile · UTC−3 · horario compatible con EE. UU.',
     'hero.title': 'Diseño y desarrollo las interfaces donde las personas y la IA colaboran.',
-    'hero.intro': 'Ingeniero frontend sénior con más de 5 años de experiencia lanzando productos utilizados en toda América Latina, en empresas como Mercado Libre y Falabella. Actualmente, me centro en productos basados ​​en IA: integraciones de LLM, interfaces para sistemas de streaming y agentes, y en lograr que las funcionalidades de IA sean rápidas, fiables y realmente útiles.',
-    'hero.cta.work': 'Ver mi trabajo',
+    'hero.intro': 'Software Engineer con más de 5 años de experiencia lanzando productos utilizados en varios países de Latinoamérica, en empresas como Mercado Libre y Falabella. Actualmente me centro en productos con IA: integraciones de LLM e interfaces que hacen que las funcionalidades de IA sean rápidas, fiables y realmente útiles.',    'hero.cta.work': 'Ver mi trabajo',
     'hero.cta.cv': 'Descargar CV',
     'path.label': 'Trayectoria',
 
