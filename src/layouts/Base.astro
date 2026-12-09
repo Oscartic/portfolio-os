@@ -69,18 +69,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" /> 
+    <link rel="manifest" href="/site.webmanifest" /> 
 
-		<Font cssVariable="--font-display" preload />
-		<Font cssVariable="--font-body" preload />
-		<Font cssVariable="--font-mono" />
+	  <Font cssVariable="--font-display" preload={[{ weight: '700', style: 'normal' }]} />
+    <Font cssVariable="--font-body" preload={[{ weight: '400', style: 'normal' }]} />
+    <Font cssVariable="--font-mono" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
-
-		<title>{title}</title>
+    <SpeedInsights />
+		<title>{pageTitle}</title>
 	</head>
 	<body>
 		<a class="skip-link" href="#container">{t('a11y.skipToContent')}</a>
 		<main id="container" tabindex="-1">
+      
       <Header lang={lang} alternates={alternates} />
       <slot />
       <Footer lang={lang} />
