@@ -6,7 +6,6 @@ import Stats from '../../components/Stats.astro';
 import Work from '../../components/Work.astro';
 import Experience from '../../components/Experience.astro';
 import NowContact from '../../components/NowContact.astro';
-import { useTranslations } from '../../i18n/utils';
 import type { Lang } from '../../i18n/ui';
 
 export const getStaticPaths = (() => {
@@ -17,10 +16,9 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const lang = Astro.params.lang as Lang;
-const t = useTranslations(lang);
 ---
 
-<Base title="Oscar Ballesteros" description={t('meta.description')} lang={lang}>
+<Base lang={lang}>
   <Hero lang={lang} />
   <Stats lang={lang} />
   <Work lang={lang} />
