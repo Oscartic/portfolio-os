@@ -11,7 +11,9 @@ const t = useTranslations(lang);
   <Image
     src={portrait}
     alt={t('meta.image-alt')}
-    sizes="(max-width: 760px) 100vw, 400px"
+    widths={[400, 600, 800]}
+    sizes="(max-width: 760px) 90vw, 400px"
+    quality={85}
     format="webp"
     loading="eager"
     fetchpriority="high"
@@ -25,7 +27,7 @@ const t = useTranslations(lang);
     max-width: 400px;
     margin: 0;
     border-radius: 16px; 
-    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.6);
   }
   .portrait :global(img) {
     display: block;

@@ -5,42 +5,29 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { languages, type Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
+import SpeedInsights from "@vercel/speed-insights/astro"
 
 interface Props {
-	title: string;
+	title?: string;
 	description?: string;
 	lang?: Lang;
-	/** URL de esta misma página en cada idioma. Por defecto, la ruta actual con el prefijo de idioma cambiado. */
 	alternates?: Record<Lang, string>;
 }
 
-const {
-	title,
-	description = 'Portfolio de Oscar Ballesteros',
-	lang = 'en',
-} = Astro.props;
-
+const { lang = 'en' } = Astro.props;
 const t = useTranslations(lang);
 
-const titles = {
-  es: 'Oscar Ballesteros — Senior Frontend Engineer (React, TypeScript, IA) · Santiago',
-  en: 'Oscar Ballesteros — Senior Frontend Engineer (React, TypeScript, AI) · Santiago',
-};
-const descriptions = {
-  es: 'Ingeniero frontend sénior con más de 5 años en e-commerce a gran escala (Mercado Libre, Falabella). React, TypeScript y productos con IA.',
-  en: 'Senior frontend engineer with 5+ years in large-scale e-commerce (Mercado Libre, Falabella). React, TypeScript and AI-powered products.',
-};
-const pageTitle = title ?? titles[lang];
-const pageDesc = description ?? descriptions[lang];
+const pageTitle = Astro.props.title ?? t('meta.title');
+const pageDesc = Astro.props.description ?? t('meta.description');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL(`/og-${lang}.png`, Astro.site);
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Oscar Ballesteros',
-  jobTitle: 'Senior Frontend Engineer',
+  jobTitle: 'Software Engineer',
   url: Astro.site,
-  image: new URL('/og.png', Astro.site),
+  image: new URL(`/og-${lang}.png`, Astro.site),
   address: { '@type': 'PostalAddress', addressLocality: 'Santiago', addressCountry: 'CL' },
   knowsAbout: ['React', 'TypeScript', 'Node.js', 'Astro', 'LLM'],
   sameAs: ['https://github.com/Oscartic', 'https://www.linkedin.com/in/oscarballesteros/'],
@@ -60,7 +47,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={description} />
+		<meta name="description" content={pageDesc} />
 		<link rel="canonical" href={canonicalURL} />
 
     <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />
@@ -82,18 +69,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" /> 
+    <link rel="manifest" href="/site.webmanifest" /> 
 
-		<Font cssVariable="--font-display" preload />
-		<Font cssVariable="--font-body" preload />
-		<Font cssVariable="--font-mono" />
+	  <Font cssVariable="--font-display" preload={[{ weight: '700', style: 'normal' }]} />
+    <Font cssVariable="--font-body" preload={[{ weight: '400', style: 'normal' }]} />
+    <Font cssVariable="--font-mono" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
-
-		<title>{title}</title>
+    <SpeedInsights />
+		<title>{pageTitle}</title>
 	</head>
 	<body>
 		<a class="skip-link" href="#container">{t('a11y.skipToContent')}</a>
 		<main id="container" tabindex="-1">
+      
       <Header lang={lang} alternates={alternates} />
       <slot />
       <Footer lang={lang} />
